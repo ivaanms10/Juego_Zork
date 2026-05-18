@@ -33,20 +33,23 @@ void World::CreateWorld() {
     Room* room4 = new Room("Aire","Habitacion del Aire");
 
     // 2. Crear conexiones (new Exit)
-    std::list<Exit> exit1 = {{"Right", room2},{"Down", room3}};
-    std::list<Exit> exit2 = {{"Left",room1}, {"Down",room4}};
-    std::list<Exit> exit3 = {{"Right",room4}, {"Up",room1}};
-    std::list<Exit> exit4 = {{"Left",room3}, {"Up",room2}};
+    std::list<Exit> exit1 = {{"Right", room2,true,"Llave3"},{"Down", room3, false}};
+    std::list<Exit> exit2 = {{"Left",room1,true,"Llave Perdida"}, {"Down",room4,true,"Llave2"}};
+    std::list<Exit> exit3 = {{"Right",room4,true,"Llave1"}, {"Up",room1,false}};
+    std::list<Exit> exit4 = {{"Left",room3,true,"Llave1"}, {"Up",room2,true,"Llave2"}};
 
     // 3. Crear items (new Item) y meterlos en habitaciones
     Item *item1 = new Item("Mascara","Se pone en la cabeza");
-    Item *item2 = new Item("Guadaña","Sirve para asustar");
-    std::list<Item*> items_room1; items_room1.push_back(item1); items_room1.push_back(item2);
+    Item *item2 = new Item("Motosierra","Sirve para asustar");
+    Item *llave_agua_aire = new Item("Llave1","Sirve para abrir la puerta desde la habitacion del agua al aire o viceversa");
+    std::list<Item*> items_room1; items_room1.push_back(item1); items_room1.push_back(item2); items_room1.push_back(llave_agua_aire);
 
     Item *item3 = new Item("Ascuas","Cenizas muy calientes");
-    std::list<Item*> items_room2; items_room2.push_back(item3);
+    Item *llave_terror_fuego = new Item("Llave3", "Sirve para abrir la puerta desde la habitacion del terror al fuego.");
+    std::list<Item*> items_room2; items_room2.push_back(item3); items_room2.push_back(llave_terror_fuego);
 
-    std::list<Item*> items_room3;
+    Item *llave_aire_fuego = new Item("Llave2","Sirve para abrir la puerta desde la habitacion del aire al fuego o viceversa");
+    std::list<Item*> items_room3; items_room3.push_back(llave_aire_fuego);
 
     Item *item4 = new Item("Ventilador","Sirve para mover el aire");
     Item *item5 = new Item("Abanico","Es manual");
@@ -63,6 +66,7 @@ void World::CreateWorld() {
     // 6. Meter TODO en el vector 'entities' para su limpieza posterior
     entities.push_back(player); entities.push_back(room1); entities.push_back(room2); entities.push_back(room3); entities.push_back(room4);
     entities.push_back(item1); entities.push_back(item2); entities.push_back(item3); entities.push_back(item4); entities.push_back(item5);
+    entities.push_back(llave_agua_aire); entities.push_back(llave_aire_fuego); entities.push_back(llave_terror_fuego);
 }
 
 /**

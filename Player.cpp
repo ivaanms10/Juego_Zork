@@ -44,16 +44,20 @@ void Player::Look() const {
 }
 
 /**
- * Metodo para moverse entre habitaciones.
- * @param direction Direccion en la que se quiere mover el jugador dentro de la habitación.
+ * Método para moverse de una habitación a otra.
+ * @param direction Dirección de la salida en la que quiere ir el jugador.
  */
 void Player::Go(const std::string &direction) {
-    if (!direction.empty()) { //Check that the direction is correct and there are rooms available.
-        Room* aux = currentRoom->GetExit(direction);
-        if (aux == nullptr) {
-            std::cout<<"There's no way out that way. " <<std::endl;
-        }else {
-            currentRoom = aux;
+    if (!direction.empty()) {
+        Room* room = currentRoom->GetExit(direction);
+        if (room != nullptr) {
+            if (!currentRoom->isBlock(direction)) {
+                currentRoom = room;
+            }else {
+                if (currentRoom->OpenDoor(direction, inventory)) {
+                    currentRoom = room;
+                }
+            }
         }
     }
 }

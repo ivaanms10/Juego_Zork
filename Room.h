@@ -8,11 +8,13 @@
 #include "Entity.h"
 #include <list>
 
-class Item; // Forward declaration para evitar dependencias circulares
+class Item;
 
 struct Exit {
     std::string direction;
     class Room* destination;
+    bool block;
+    std::string key;
 };
 
 class Room : public Entity {
@@ -27,10 +29,13 @@ public:
 
     // TODO: Implementar para buscar si hay una salida en esa dirección
     Room* GetExit(const std::string& direction) const;
+    bool isBlock(const std::string& direction);
+    bool OpenDoor(const std::string &direction, const std::list<Item*> &inventario);
 
     // Metodos setter de la clase Room.
     void set_exits(const std::list<Exit> &exits) { this->exits = exits; }
     void set_items(const std::list<Item*> &items) { this->items = items;}
+
 };
 
 #endif
